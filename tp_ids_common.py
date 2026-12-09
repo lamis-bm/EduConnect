@@ -360,10 +360,21 @@ def load_prepared(choice, out_dir=OUT_DIR):
         "dropped_log": dropped_log,
     }
 
+# if __name__ == "__main__":
+#     for name in ["unsw", "cic", "ton"]:
+#         data = prepare(name)
+#         save_prepared(data, name)
+#         print("=====", name, "=====")
+#         for key, value in data.items():
+#             print(key, getattr(value, "shape", len(value)))
+
 if __name__ == "__main__":
-    for name in ["unsw", "cic", "ton"]:
-        data = prepare(name)
-        save_prepared(data, name)
-        print("=====", name, "=====")
-        for key, value in data.items():
-            print(key, getattr(value, "shape", len(value)))
+    dataset_dir = os.path.join(OUT_DIR, "unsw")
+    if os.path.exists(os.path.join(dataset_dir, "X_train.pkl")):
+        data = load_prepared("unsw")
+        print("Loaded existing prepared data for unsw")
+    else:
+        data = prepare("unsw")
+        save_prepared(data, "unsw")
+    for key, value in data.items():
+        print(key, getattr(value, "shape", len(value)))
